@@ -1,67 +1,29 @@
-import { useId, forwardRef } from 'react'
-import type { ComponentPropsWithoutRef } from 'react'
-
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { Input } from '../../atoms/Input/Input'
-import { Label } from '../../atoms/Label/Label'
+import { FieldLayout, type FieldLayoutProps } from './FieldLayout'
 
 interface FormFieldProps
-  extends ComponentPropsWithoutRef<typeof Input> {
-  label: string
-  error?: string
-  description?: string
+  extends ComponentPropsWithRef<typeof Input>, Omit<FieldLayoutProps, 'id' | 'required' | 'describedBy'> {
+  action?: ReactNode
+  inlineAction?: boolean
+  leading?: ReactNode
 }
 
-export const FormField = forwardRef<
-  HTMLInputElement,
-  FormFieldProps
->(function FormField(
-  { label, error, description, id, ...props },
-  ref
-) {
-  const generatedId = useId()
-  const fieldId = id || generatedId
-
-  const describedBy = [
-    description ? `${fieldId}-description` : null,
-    error ? `${fieldId}-error` : null,
-  ].filter(Boolean).join(' ')
-
+export function FormField({
+  label, description, error, id, required, action, inlineAction, leading,
+  'aria-describedby': describedBy, 'aria-invalid': ariaInvalid, invalid,
+  ...props
+}: FormFieldProps) {
   return (
-    <div className="ui-field">
-      <Label htmlFor={fieldId}>
-        {label}
-
-        {props.required && (
-          <span className="ui-field__required">*</span>
-        )}
-      </Label>
-
-      <Input
-        {...props}
-        ref={ref}
-        id={fieldId}
-        invalid={Boolean(error)}
-        aria-describedby={describedBy || undefined}
-      />
-
-      {description && (
-        <p
-          id={`${fieldId}-description`}
-          className="ui-field__description"
-        >
-          {description}
-        </p>
+    <FieldLayout {...{ label, description, error, id, required, describedBy, action, inlineAction, leading }}>
+      {(controlProps) => (
+        <Input
+          {...props}
+          {...controlProps}
+          invalid={error ? true : invalid}
+          aria-invalid={controlProps['aria-invalid'] ?? ariaInvalid}
+        />
       )}
-
-      {error && (
-        <p
-          id={`${fieldId}-error`}
-          role="alert"
-          className="ui-field__error"
-        >
-          {error}
-        </p>
-      )}
-    </div>
+    </FieldLayout>
   )
-})
+}

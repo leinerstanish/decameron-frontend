@@ -2,6 +2,32 @@
   .ui-spinner {
     @apply motion-safe:animate-spin;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-floating-menu__panel:not([hidden]) {
+      animation: ui-menu-enter 160ms var(--default-transition-timing-function) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .ui-app-header__content {
+      transition:
+        scale 220ms var(--default-transition-timing-function),
+        box-shadow 220ms var(--default-transition-timing-function);
+    }
+
+    .ui-app-header__content:focus-within {
+      scale: 1.035;
+      box-shadow: var(--shadow-float), 0 0 0 1px var(--color-brand-700);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ui-app-header__content:hover {
+        scale: 1.035;
+        box-shadow: var(--shadow-float), 0 0 0 1px var(--color-brand-700);
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -12,5 +38,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes ui-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
   }
 }

@@ -1,24 +1,26 @@
 @theme static {
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #2563eb;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --color-brand-800: #1e3a8a;
-  --color-brand-900: #142b50;
-  --color-brand-950: #0b1c35;
+  --color-brand-50: #fff4e9;
+  --color-brand-100: #fae4cf;
+  --color-brand-500: #c24b18;
+  --color-brand-600: #ad3e12;
+  --color-brand-700: #90330e;
+  --color-brand-800: #763116;
+  --color-brand-900: #542814;
+  --color-brand-950: #341e15;
 
-  --color-gold: #c9a45c;
-  --color-gold-light: #f6ecd8;
+  --color-auth-error-surface: #ffedea;
 
-  --color-canvas: #f5f7fa;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-foreground: #142033;
-  --color-muted: #64748b;
+  --color-gold: #f0b66e;
+  --color-gold-light: #ffe0b8;
+
+  --color-canvas: #faf3eb;
+  --color-surface: #fffdfa;
+  --color-border: #e8dbce;
+  --color-foreground: #30251e;
+  --color-muted: #6e5d51;
 
   --color-success: #15803d;
-  --color-warning: #92400e;
+  --color-warning: #855312;
   --color-danger: #dc2626;
   --color-danger-hover: #b91c1c;
 
@@ -27,8 +29,8 @@
   --radius-control: 8px;
   --radius-card: 12px;
   --radius-panel: 16px;
-  --shadow-card: 0 2px 8px rgb(15 23 42 / 0.04);
-  --shadow-float: 0 12px 32px rgb(15 23 42 / 0.12);
+  --shadow-card: 0 2px 8px rgb(52 30 21 / 0.04);
+  --shadow-float: 0 12px 32px rgb(52 30 21 / 0.12);
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }

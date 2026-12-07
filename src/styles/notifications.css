@@ -1,37 +1,105 @@
-.swal2-container .swal2-popup {
-  @apply rounded-panel border-solid border-border bg-surface font-sans
-    text-foreground shadow-float;
-  border-width: var(--ui-border-width);
-}
+@layer components {
+  .ui-notification-tray {
+    @apply pointer-events-none fixed end-3 top-3 z-50 grid w-[calc(100%-1.5rem)] max-w-sm gap-2 sm:end-5 sm:top-5;
+  }
 
-@supports (backdrop-filter: blur(1px)) {
-  .swal2-container .swal2-popup {
-    background-color: var(--ui-glass-surface);
-    backdrop-filter: blur(var(--ui-glass-blur));
+  .ui-notification {
+    --ui-notification-accent: var(--color-muted);
+    @apply rounded-panel border border-border bg-surface font-sans text-foreground;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-surface) 85%, transparent),
+      var(--shadow-float);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .ui-notification {
+      background-color: var(--ui-glass-surface);
+      backdrop-filter: blur(var(--ui-glass-blur));
+    }
+  }
+
+  .ui-notification--toast {
+    @apply pointer-events-auto flex items-start justify-between gap-1 p-3;
+  }
+
+  .ui-notification--dialog {
+    @apply fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md
+      overflow-y-auto p-5 sm:p-6;
+  }
+
+  .ui-notification--dialog::backdrop {
+    @apply bg-brand-950/40;
+  }
+
+  .ui-notification--success {
+    --ui-notification-accent: var(--color-success);
+  }
+
+  .ui-notification--error {
+    --ui-notification-accent: var(--color-danger-hover);
+  }
+
+  .ui-notification--warning {
+    --ui-notification-accent: var(--color-warning);
+  }
+
+  .ui-notification__body {
+    @apply flex min-w-0 items-start gap-3;
+  }
+
+  .ui-notification__icon {
+    @apply inline-grid size-7 shrink-0 place-items-center rounded-full border text-base font-semibold leading-none;
+    color: var(--ui-notification-accent);
+    border-color: currentColor;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  .ui-notification__content {
+    @apply min-w-0 space-y-1;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-notification__title {
+    @apply text-sm font-semibold text-brand-950;
+  }
+
+  .ui-notification--dialog .ui-notification__title {
+    @apply text-lg;
+  }
+
+  .ui-notification__message {
+    @apply text-sm text-muted;
+  }
+
+  .ui-notification .ui-notification__close {
+    @apply size-8 shrink-0 text-xl leading-none;
+  }
+
+  .ui-notification__actions {
+    @apply mt-5 flex flex-wrap justify-end gap-2;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-notification--enter {
+      animation: ui-notification-enter 180ms var(--default-transition-timing-function) both;
+    }
+
+    .ui-notification--exit {
+      animation: ui-notification-exit 120ms ease-in both;
+    }
   }
 }
 
-.swal2-container .swal2-title {
-  @apply text-xl font-semibold text-brand-950;
+@keyframes ui-notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.98);
+  }
 }
 
-.swal2-container .swal2-html-container {
-  @apply text-sm text-muted;
-}
-
-.swal2-container .swal2-styled.swal2-confirm {
-  @apply rounded-control bg-brand-600 font-medium text-surface hover:bg-brand-700;
-}
-
-.swal2-container .swal2-styled.swal2-cancel {
-  @apply rounded-control bg-canvas font-medium text-foreground hover:bg-border;
-}
-
-.swal2-container .swal2-styled.swal2-deny {
-  @apply rounded-control bg-danger font-medium text-surface hover:bg-danger-hover;
-}
-
-.swal2-container .swal2-styled:focus-visible {
-  outline: 2px solid var(--color-brand-600);
-  outline-offset: 2px;
+@keyframes ui-notification-exit {
+  to {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.99);
+  }
 }

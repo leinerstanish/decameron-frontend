@@ -1,21 +1,23 @@
-import { Globe } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-
 import { Button } from '../../atoms/Button/Button'
+import { Icon } from '../../atoms/Icon/Icon'
 
-export function LanguageSelector() {
+interface LanguageSelectorProps {
+  className?: string
+}
+
+export function LanguageSelector({ className }: LanguageSelectorProps) {
   const { t, i18n } = useTranslation()
-
   const nextLanguage = i18n.resolvedLanguage === 'en' ? 'es' : 'en'
 
   return (
     <Button
+      className={className}
       variant="ghost"
       size="sm"
       onClick={() => void i18n.changeLanguage(nextLanguage)}
     >
-      <Globe className="ui-icon" aria-hidden="true" />
-
+      <Icon name="globe" />
       {t(`web.common.language.${nextLanguage}`)}
     </Button>
   )

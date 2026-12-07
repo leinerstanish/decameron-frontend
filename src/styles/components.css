@@ -79,6 +79,36 @@
     @apply space-y-1.5;
   }
 
+  .ui-field__controls {
+    @apply relative flex items-center gap-2;
+
+    .ui-input {
+      @apply min-w-0 flex-1;
+    }
+
+    .ui-button {
+      @apply shrink-0;
+    }
+  }
+
+  .ui-field__controls--with-icon .ui-input {
+    @apply ps-9;
+  }
+
+  .ui-field__controls--inline-action {
+    .ui-input {
+      @apply pe-13;
+    }
+
+    .ui-button {
+      @apply absolute end-1.5 inset-y-0 my-auto;
+    }
+  }
+
+  .ui-field__icon {
+    @apply pointer-events-none absolute inset-y-0 start-3 flex items-center text-muted;
+  }
+
   .ui-field__required {
     @apply ml-1 text-danger;
   }
@@ -101,6 +131,18 @@
       px-2.5 py-1 text-xs font-medium text-brand-800;
   }
 
+  .ui-badge--success {
+    @apply bg-success/10 text-success;
+  }
+
+  .ui-badge--warning {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .ui-badge--danger {
+    @apply bg-danger/10 text-danger-hover;
+  }
+
   .ui-icon {
     @apply inline-block size-4 shrink-0;
     color: inherit;
@@ -111,15 +153,20 @@
   }
 
   .ui-glass {
-    @apply rounded-panel border-solid border-border bg-surface shadow-float;
+    @apply rounded-panel border-solid border-border shadow-float;
+    background-color: var(--ui-glass-base, var(--color-surface));
     border-width: var(--ui-border-width);
   }
 
   @supports (backdrop-filter: blur(1px)) {
     .ui-glass {
-      background-color: var(--ui-glass-surface);
+      background-color: var(--ui-glass-tint, var(--ui-glass-surface));
       backdrop-filter: blur(var(--ui-glass-blur));
     }
+  }
+
+  .ui-table-scroll {
+    @apply max-w-full overflow-x-auto rounded-t-card;
   }
 
   .ui-table {
@@ -127,16 +174,40 @@
 
     th,
     td {
-      @apply border-b border-border px-4 py-3 text-start;
+      @apply border-b border-border px-3 py-3 text-start align-middle sm:px-4;
     }
 
-    th {
-      @apply bg-canvas font-semibold text-brand-900;
+    thead th {
+      @apply bg-canvas text-xs font-semibold whitespace-nowrap text-brand-900;
     }
 
-    tbody tr:last-child td {
+    tbody th {
+      @apply font-semibold text-brand-950;
+    }
+
+    tbody tr {
+      @apply transition-colors hover:bg-brand-50/60 focus-within:bg-brand-50/60;
+    }
+
+    tbody tr:last-child > * {
       @apply border-b-0;
     }
+
+    .ui-table__cell--end {
+      @apply text-end tabular-nums;
+    }
+  }
+
+  .ui-table__sort {
+    @apply inline-flex min-h-7 items-center gap-1 rounded-sm hover:text-brand-600;
+
+    .ui-icon {
+      @apply size-3.5 text-muted;
+    }
+  }
+
+  .ui-table [aria-sort] .ui-table__sort .ui-icon {
+    @apply text-brand-600;
   }
 
   .ui-page-title {
@@ -145,5 +216,638 @@
 
   .ui-page-subtitle {
     @apply text-sm text-muted;
+  }
+
+  .ui-stat-card {
+    @apply flex items-center gap-4 p-4;
+  }
+
+  .ui-stat-card__icon {
+    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-control bg-brand-50 text-brand-700;
+  }
+
+  .ui-stat-card__label {
+    @apply text-sm text-muted;
+  }
+
+  .ui-stat-card__value {
+    @apply text-2xl font-semibold tabular-nums text-brand-950;
+  }
+
+  .ui-page-header,
+  .ui-page-header__actions {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .ui-page-header {
+    @apply justify-between;
+  }
+
+  .ui-state {
+    @apply flex flex-col items-center justify-center gap-3 p-6 text-center text-sm;
+  }
+
+  .ui-state--loading {
+    @apply flex-row;
+  }
+
+  .ui-pagination,
+  .ui-progress__labels {
+    @apply flex flex-wrap items-center justify-between gap-2 text-sm tabular-nums;
+  }
+
+  .ui-progress {
+    @apply space-y-2;
+  }
+
+  .ui-progress__bar {
+    @apply block h-2 w-full appearance-none overflow-hidden rounded-full bg-border accent-brand-600;
+  }
+
+  .ui-progress__bar::-webkit-progress-bar {
+    background-color: var(--color-border);
+  }
+
+  .ui-progress__bar::-webkit-progress-value {
+    background-color: var(--ui-progress-fill, var(--color-brand-600));
+  }
+
+  .ui-progress__bar::-moz-progress-bar {
+    background-color: var(--ui-progress-fill, var(--color-brand-600));
+  }
+
+  .ui-app-header {
+    @apply sticky top-0 z-10 px-3 pt-3 sm:px-6 sm:pt-5;
+  }
+
+  .ui-app-header__content {
+    --ui-glass-base: var(--color-brand-950);
+    --ui-glass-tint: color-mix(in srgb, var(--color-brand-950) 94%, transparent);
+    @apply relative mx-auto flex w-fit max-w-full flex-wrap items-center justify-center
+      gap-x-3 gap-y-1 rounded-panel border-brand-800 px-3 py-2 text-surface
+      sm:rounded-full sm:px-4;
+  }
+
+  .ui-app-header__brand-link,
+  .ui-app-header__actions {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .ui-app-header__brand-link {
+    @apply rounded-control font-semibold tracking-tight;
+  }
+
+  .ui-app-header__brand .ui-app-header__mark {
+    @apply size-5 text-gold;
+  }
+
+  .ui-app-header__content :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  .ui-app-header__content .ui-button--ghost {
+    @apply text-surface enabled:hover:bg-brand-800 enabled:hover:text-surface;
+  }
+
+  .ui-workspace-navigation {
+    @apply min-w-0;
+  }
+
+  .ui-workspace-navigation__list {
+    @apply flex flex-wrap justify-center gap-1;
+  }
+
+  .ui-navigation-link {
+    @apply flex min-h-9 items-center gap-2 rounded-full px-3 py-2 text-sm
+      font-medium text-surface transition-colors hover:bg-brand-800;
+  }
+
+  .ui-navigation-link[aria-current="page"] {
+    @apply bg-brand-800 text-gold-light;
+  }
+
+  .ui-operations-layout {
+    @apply max-w-6xl space-y-6 py-8 sm:py-12;
+  }
+
+  .ui-operations-shell {
+    @apply min-h-dvh lg:flex lg:items-start;
+  }
+
+  .ui-operations-shell__content {
+    @apply min-w-0 flex-1;
+  }
+
+  .ui-admin-sidebar {
+    @apply hidden bg-brand-950 p-3 text-surface
+      lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-56 lg:shrink-0 lg:overflow-y-auto
+      motion-safe:transition-[width];
+  }
+
+  .ui-admin-sidebar__header {
+    @apply hidden min-h-12 items-center justify-between gap-1
+      border-b border-surface/15 pb-2 lg:flex;
+  }
+
+  .ui-admin-sidebar__title {
+    @apply truncate px-2 text-sm font-semibold text-brand-100;
+  }
+
+  .ui-admin-sidebar__toggle {
+    @apply shrink-0 text-brand-100 enabled:hover:bg-brand-800 enabled:hover:text-surface;
+  }
+
+  .ui-admin-sidebar .ui-workspace-navigation__list {
+    @apply justify-start lg:flex-col lg:pt-2;
+  }
+
+  .ui-admin-sidebar :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  @media (min-width: 64rem) {
+    .ui-admin-sidebar[data-collapsed="true"] {
+      @apply w-18;
+    }
+
+    .ui-admin-sidebar[data-collapsed="true"] .ui-admin-sidebar__title,
+    .ui-admin-sidebar[data-collapsed="true"] .ui-navigation-link__label {
+      @apply sr-only;
+    }
+
+    .ui-admin-sidebar[data-collapsed="true"] .ui-admin-sidebar__header,
+    .ui-admin-sidebar[data-collapsed="true"] .ui-navigation-link {
+      @apply justify-center;
+    }
+  }
+
+  .ui-portal-navigation {
+    @apply hidden lg:block;
+  }
+
+  .ui-mobile-navigation {
+    @apply lg:hidden;
+  }
+
+  .ui-floating-menu {
+    @apply lg:relative;
+  }
+
+  .ui-floating-menu__trigger {
+    @apply max-w-40 sm:max-w-56;
+  }
+
+  .ui-user-menu__trigger-name {
+    @apply hidden min-w-0 truncate sm:inline;
+  }
+
+  .ui-floating-menu__panel {
+    --ui-glass-base: var(--color-surface);
+    --ui-glass-tint: var(--ui-glass-surface);
+    @apply absolute inset-x-2 top-full z-20 mt-2 rounded-card border-border p-2 text-foreground
+      lg:start-auto lg:end-0 lg:w-64;
+
+    .ui-workspace-navigation__list {
+      @apply flex-col;
+    }
+
+    .ui-navigation-link,
+    .ui-button--ghost {
+      @apply w-full justify-start rounded-control text-foreground;
+    }
+
+    .ui-navigation-link:hover,
+    .ui-button--ghost:enabled:hover {
+      @apply bg-brand-50 text-brand-950;
+    }
+
+    .ui-navigation-link[aria-current="page"] {
+      @apply bg-brand-50 text-brand-700;
+    }
+
+    :focus-visible {
+      outline-color: var(--color-brand-600);
+    }
+  }
+
+  .ui-user-menu__profile {
+    @apply mb-1 border-b border-border px-2 py-2 text-xs text-muted;
+    overflow-wrap: anywhere;
+
+    p:first-child {
+      @apply text-sm font-semibold text-foreground;
+    }
+  }
+
+  .ui-dashboard__metrics {
+    @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5;
+  }
+
+  .ui-dashboard__metric {
+    @apply items-start justify-between;
+
+    .ui-stat-card__icon {
+      @apply order-last size-8;
+    }
+
+    .ui-stat-card__value {
+      @apply mt-1;
+    }
+  }
+
+  .ui-dashboard__breakdown {
+    @apply grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)];
+  }
+
+  .ui-dashboard__section {
+    @apply min-w-0 space-y-4 p-4 sm:p-6;
+  }
+
+  .ui-dashboard__section-title {
+    @apply text-lg font-semibold text-brand-950;
+  }
+
+  .ui-dashboard__distribution {
+    @apply space-y-3 text-sm;
+  }
+
+  .ui-dashboard__distribution-label {
+    @apply mb-1 flex flex-wrap justify-between gap-1 font-medium tabular-nums;
+  }
+
+  .ui-dashboard__cities {
+    @apply grid gap-x-5 sm:grid-cols-2;
+
+    li {
+      @apply flex min-w-0 items-start justify-between gap-2 border-b border-border py-2 text-sm;
+    }
+
+    small {
+      @apply block text-xs text-muted;
+    }
+
+    .ui-badge {
+      @apply shrink-0 tabular-nums;
+    }
+  }
+
+  .ui-dashboard__table {
+    @apply min-w-xl;
+  }
+
+  .ui-collection-layout,
+  .ui-data-region {
+    @apply min-w-0 space-y-4;
+  }
+
+  .ui-data-region__toolbar {
+    @apply flex flex-wrap items-end gap-3;
+  }
+
+  .ui-auth-layout {
+    @apply grid min-h-dvh grid-cols-1 bg-surface
+      lg:grid-cols-2 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)];
+  }
+
+  .ui-auth-layout__brand-panel {
+    @apply relative isolate flex flex-col justify-between gap-8 overflow-hidden
+      bg-brand-950 px-6 py-7 text-surface sm:p-9 lg:gap-12 lg:p-12;
+    background-image: radial-gradient(ellipse at bottom left, var(--color-brand-800), transparent 70%);
+  }
+
+  .ui-auth-layout__photo {
+    @apply absolute inset-0 -z-10 size-full object-cover opacity-30;
+  }
+
+  .ui-auth-layout__brand {
+    @apply flex items-center gap-3 text-lg font-semibold tracking-tight;
+  }
+
+  .ui-auth-layout__brand-mark {
+    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-control
+      bg-gold text-brand-950;
+
+    .ui-icon {
+      @apply size-5;
+    }
+  }
+
+  .ui-auth-layout__tagline {
+    @apply text-xs font-medium text-brand-100;
+  }
+
+  .ui-auth-layout__intro {
+    @apply my-auto max-w-xl space-y-4;
+  }
+
+  .ui-auth-layout__badge {
+    @apply inline-flex items-center gap-2 rounded-full bg-gold
+      px-3 py-1 text-xs font-semibold text-brand-950;
+  }
+
+  .ui-auth-layout__headline {
+    @apply text-balance text-2xl leading-tight font-bold tracking-tight
+      sm:text-3xl xl:text-4xl;
+  }
+
+  .ui-auth-layout__description {
+    @apply max-w-prose text-pretty text-sm leading-relaxed text-brand-100 lg:text-base;
+  }
+
+  .ui-auth-layout__footer {
+    @apply flex flex-wrap items-center justify-between gap-2 border-t
+      border-surface/20 pt-4 text-xs text-brand-100;
+  }
+
+  .ui-auth-layout__content {
+    @apply grid min-w-0 place-items-center px-6 py-8 sm:px-12 lg:py-12 xl:px-16;
+  }
+
+  .ui-auth-card {
+    @apply w-full max-w-md space-y-6;
+  }
+
+  .ui-auth-form__header {
+    @apply items-start;
+
+    .ui-page-title {
+      @apply mb-1 text-brand-950;
+    }
+  }
+
+  .ui-auth-form {
+    @apply grid gap-5;
+  }
+
+  .ui-auth-form__error,
+  .ui-auth-form__note {
+    @apply flex items-start gap-3 text-sm;
+
+    .ui-icon {
+      @apply mt-0.5;
+    }
+  }
+
+  .ui-auth-form__error {
+    @apply rounded-card border border-danger/20 bg-auth-error-surface p-4 text-danger-hover;
+  }
+
+  .ui-auth-form__error-title {
+    @apply font-semibold;
+  }
+
+  .ui-auth-form__note {
+    @apply border-t border-border pt-5 text-muted;
+  }
+
+  .ui-hotel-filters {
+    @apply grid items-start gap-4 p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)];
+  }
+
+  .ui-hotel-list {
+    @apply min-w-0;
+
+    .ui-data-region {
+      @apply space-y-0;
+    }
+
+    .ui-pagination {
+      @apply px-4 pb-3;
+    }
+  }
+
+  .ui-hotel-list__count {
+    @apply border-t border-border bg-canvas/50 px-4 py-3 text-xs text-muted;
+  }
+
+  .ui-hotel-table {
+    @apply min-w-[53rem];
+
+    .ui-hotel-table__name {
+      @apply min-w-32;
+    }
+
+    .ui-hotel-table__address {
+      @apply min-w-32 text-muted;
+      overflow-wrap: anywhere;
+    }
+
+    .ui-hotel-table__tax-id {
+      @apply whitespace-nowrap tabular-nums text-muted;
+    }
+  }
+
+  .ui-hotel-table__progress {
+    --ui-progress-fill: var(--color-warning);
+    @apply flex min-w-25 items-center gap-2 text-xs whitespace-nowrap tabular-nums text-warning;
+
+    &[data-complete="true"] {
+      --ui-progress-fill: var(--color-success);
+      @apply text-success;
+    }
+
+    .ui-progress__bar {
+      @apply h-1.5 min-w-8;
+    }
+  }
+
+  .ui-hotel-table__actions {
+    @apply flex items-center gap-1;
+
+    .ui-button {
+      @apply size-9 border-border bg-surface enabled:hover:bg-brand-50;
+    }
+
+    [data-action="delete"] {
+      @apply enabled:hover:bg-danger/10 enabled:hover:text-danger-hover;
+    }
+  }
+
+  .ui-hotel-dialog {
+    @apply fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg
+      space-y-4 overflow-y-auto rounded-panel border border-border bg-surface
+      p-5 text-foreground shadow-float sm:p-6;
+  }
+
+  .ui-hotel-dialog::backdrop {
+    @apply bg-brand-950/60;
+  }
+
+  .ui-hotel-registration {
+    @apply mx-auto w-full max-w-3xl space-y-5;
+  }
+
+  .ui-hotel-registration__back {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline;
+  }
+
+  .ui-hotel-editor {
+    @apply grid gap-4;
+  }
+
+  .ui-hotel-editor__grid {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .ui-hotel-editor__section {
+    @apply min-w-0 space-y-4 p-4 sm:p-5;
+  }
+
+  .ui-hotel-dialog__header {
+    @apply flex items-center justify-between gap-3;
+  }
+
+  .ui-hotel-editor__actions,
+  .ui-hotel-dialog__actions {
+    @apply flex flex-wrap justify-end gap-2;
+  }
+
+  .ui-hotel-detail__section {
+    @apply min-w-0 space-y-4 p-4 sm:p-6;
+  }
+
+  .ui-hotel-detail__identity,
+  .ui-hotel-detail__city {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .ui-hotel-detail__city {
+    @apply text-sm font-medium text-brand-700;
+  }
+
+  .ui-hotel-detail__metrics,
+  .ui-hotel-detail__general {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .ui-hotel-detail__metrics {
+    @apply lg:grid-cols-3;
+  }
+
+  .ui-hotel-detail__navigation {
+    @apply flex flex-wrap gap-4 border-b border-border;
+
+    a {
+      @apply border-b-2 border-transparent px-1 pb-2 text-sm font-medium
+        text-muted transition-colors hover:text-brand-700;
+    }
+
+    [aria-current="page"] {
+      @apply border-brand-600 text-brand-700;
+    }
+  }
+
+  .ui-hotel-detail__fields {
+    @apply divide-y divide-border text-sm;
+
+    div {
+      @apply flex flex-wrap justify-between gap-2 py-2.5;
+    }
+
+    dt {
+      @apply text-muted;
+    }
+
+    dd {
+      @apply font-medium;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .ui-room-editor {
+    @apply grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)];
+  }
+
+  .ui-room-editor__main {
+    @apply min-w-0 space-y-5;
+  }
+
+  .ui-room-editor__form {
+    @apply grid items-end gap-4 md:grid-cols-2;
+  }
+
+  .ui-room-editor__summary {
+    @apply min-w-0 xl:sticky xl:top-24;
+  }
+
+  .ui-room-editor__heading,
+  .ui-room-editor__actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .ui-room-editor__heading {
+    @apply justify-between;
+  }
+
+  .ui-room-editor__table {
+    @apply min-w-[30rem];
+  }
+
+  .ui-image {
+    @apply block max-w-full object-cover;
+  }
+
+  .ui-image-fallback {
+    @apply grid place-items-center bg-brand-50 text-brand-700;
+  }
+
+  .ui-directory-switch {
+    @apply inline-flex gap-1 rounded-control border border-border bg-surface p-1;
+  }
+
+  .ui-directory-grid {
+    @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .ui-directory-card {
+    @apply flex min-w-0 flex-col overflow-hidden;
+  }
+
+  .ui-directory-card__image {
+    @apply relative aspect-video w-full overflow-hidden;
+
+    img {
+      @apply absolute inset-0 size-full object-cover;
+    }
+  }
+
+  .ui-directory-card__image-note {
+    @apply absolute end-2 bottom-2 rounded-full bg-brand-950/85 px-2.5 py-1 text-xs text-surface;
+  }
+
+  .ui-directory-card__body {
+    @apply flex flex-1 flex-col gap-4 p-4 sm:p-5;
+  }
+
+  .ui-directory-card__header {
+    @apply mb-2 flex flex-wrap items-center gap-2;
+  }
+
+  .ui-directory-card__city {
+    @apply inline-flex items-center gap-1 text-xs font-medium text-brand-700;
+  }
+
+  .ui-directory-card__metrics {
+    @apply mt-auto grid grid-cols-2 gap-3 border-t border-border pt-3 text-xs text-muted;
+
+    dd {
+      @apply mt-0.5 text-base font-semibold tabular-nums text-foreground;
+    }
+  }
+
+  .ui-directory-card__link {
+    @apply w-full;
+  }
+
+  .ui-directory-table .ui-table {
+    @apply min-w-[42rem];
+  }
+
+  .ui-directory-table__link {
+    @apply whitespace-nowrap;
+  }
+
+  .ui-directory-results {
+    @apply flex flex-wrap items-center justify-between gap-3 text-sm text-muted;
   }
 }
