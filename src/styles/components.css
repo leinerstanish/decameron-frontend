@@ -1,0 +1,149 @@
+@layer components {
+  .app-container {
+    @apply mx-auto w-full max-w-[1600px] px-4 md:px-6 xl:px-8;
+  }
+
+  .ui-button {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-control
+      border-solid border-transparent px-4 text-sm font-medium transition-colors
+      disabled:opacity-50;
+    border-width: var(--ui-border-width);
+  }
+
+  .ui-button--primary {
+    @apply bg-brand-600 text-surface enabled:hover:bg-brand-700;
+  }
+
+  .ui-button--secondary {
+    @apply bg-brand-50 text-brand-700 enabled:hover:bg-brand-100;
+  }
+
+  .ui-button--danger {
+    @apply bg-danger text-surface enabled:hover:bg-danger-hover;
+  }
+
+  .ui-button--outline {
+    @apply border-border bg-surface text-foreground enabled:hover:bg-canvas;
+  }
+
+  .ui-button--ghost {
+    @apply text-muted enabled:hover:bg-canvas enabled:hover:text-foreground;
+  }
+
+  .ui-button--gold {
+    @apply bg-gold text-brand-950 enabled:hover:bg-gold-light;
+  }
+
+  .ui-button--sm {
+    @apply h-8 px-3 text-xs;
+  }
+
+  .ui-button--lg {
+    @apply h-12 px-6 text-base;
+  }
+
+  .ui-button--icon {
+    @apply size-10 p-0;
+  }
+
+  .ui-input {
+    @apply w-full rounded-control border-solid border-border bg-surface
+      px-3 py-2.5 text-sm transition-colors placeholder:text-muted
+      focus:border-brand-500 disabled:opacity-50;
+    border-width: var(--ui-border-width);
+  }
+
+  .ui-input[aria-invalid="true"] {
+    @apply border-danger focus-visible:outline-danger;
+  }
+
+  .ui-checkbox {
+    @apply size-4 shrink-0 align-middle accent-brand-600
+      enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ui-checkbox[aria-invalid="true"] {
+    outline: var(--ui-border-width) solid var(--color-danger);
+    outline-offset: 2px;
+  }
+
+  .ui-checkbox[aria-invalid="true"]:focus-visible {
+    outline-width: 2px;
+  }
+
+  .ui-label {
+    @apply block text-sm font-medium text-foreground;
+  }
+
+  .ui-field {
+    @apply space-y-1.5;
+  }
+
+  .ui-field__required {
+    @apply ml-1 text-danger;
+  }
+
+  .ui-field__description {
+    @apply text-xs text-muted;
+  }
+
+  .ui-field__error {
+    @apply text-xs text-danger;
+  }
+
+  .ui-card {
+    @apply rounded-card border-solid border-border bg-surface shadow-card;
+    border-width: var(--ui-border-width);
+  }
+
+  .ui-badge {
+    @apply inline-flex items-center gap-1 rounded-full bg-brand-50
+      px-2.5 py-1 text-xs font-medium text-brand-800;
+  }
+
+  .ui-icon {
+    @apply inline-block size-4 shrink-0;
+    color: inherit;
+  }
+
+  .ui-spinner {
+    @apply inline-block size-4 shrink-0 rounded-full border-2 border-solid border-current border-e-transparent;
+  }
+
+  .ui-glass {
+    @apply rounded-panel border-solid border-border bg-surface shadow-float;
+    border-width: var(--ui-border-width);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .ui-glass {
+      background-color: var(--ui-glass-surface);
+      backdrop-filter: blur(var(--ui-glass-blur));
+    }
+  }
+
+  .ui-table {
+    @apply w-full border-collapse bg-surface text-start text-sm;
+
+    th,
+    td {
+      @apply border-b border-border px-4 py-3 text-start;
+    }
+
+    th {
+      @apply bg-canvas font-semibold text-brand-900;
+    }
+
+    tbody tr:last-child td {
+      @apply border-b-0;
+    }
+  }
+
+  .ui-page-title {
+    @apply text-2xl font-semibold tracking-tight text-brand-950 md:text-3xl;
+  }
+
+  .ui-page-subtitle {
+    @apply text-sm text-muted;
+  }
+}

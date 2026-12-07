@@ -1,0 +1,40 @@
+@theme static {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #142b50;
+  --color-brand-950: #0b1c35;
+
+  --color-gold: #c9a45c;
+  --color-gold-light: #f6ecd8;
+
+  --color-canvas: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-foreground: #142033;
+  --color-muted: #64748b;
+
+  --color-success: #15803d;
+  --color-warning: #92400e;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+
+  --font-sans: "Inter", Arial, sans-serif;
+  --spacing: 0.25rem;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --shadow-card: 0 2px 8px rgb(15 23 42 / 0.04);
+  --shadow-float: 0 12px 32px rgb(15 23 42 / 0.12);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --ui-border-width: 1px;
+  --ui-glass-surface: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  --ui-glass-blur: 12px;
+}
